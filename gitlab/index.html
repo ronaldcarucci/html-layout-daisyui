@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no" />
+    <title>GitLab</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <style type="text/tailwindcss">
+        @custom-variant is-drawer-open {
+            @media (max-width: 63.99rem) {
+                .drawer:has(.drawer-toggle:checked) & {
+                @slot;
+                }
+            }
+            @media (min-width: 64rem) {
+                .drawer.lg\:drawer-open:not(:has(.drawer-toggle:checked)) & {
+                @slot;
+                }
+                .drawer:not(.lg\:drawer-open):has(.drawer-toggle:checked) & {
+                @slot;
+                }
+            }
+            }
+
+            @custom-variant is-drawer-close {
+            @media (max-width: 63.99rem) {
+                .drawer:not(:has(.drawer-toggle:checked)) & {
+                @slot;
+                }
+            }
+            @media (min-width: 64rem) {
+                .drawer.lg\:drawer-open:has(.drawer-toggle:checked) & {
+                @slot;
+                }
+                .drawer:not(.lg\:drawer-open):not(:has(.drawer-toggle:checked)) & {
+                @slot;
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="drawer lg:drawer-open">
+        <input id="my-drawer-4" type="checkbox" class="drawer-toggle" checked />
+        <div class="drawer-content flex h-screen flex-col overflow-hidden">
+            <!-- Navbar -->
+            <nav class="navbar min-h-12 w-full shrink-0 bg-base-300 py-1">
+                <div class="navbar-start">
+                    <label for="my-drawer-4" aria-label="open sidebar"
+                        class="btn btn-square btn-ghost drawer-button lg:hidden">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-linejoin="round"
+                            stroke-linecap="round" stroke-width="2" fill="none" stroke="currentColor"
+                            class="my-1.5 inline-block size-4">
+                            <path d="M4 4m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z">
+                            </path>
+                            <path d="M9 4v16"></path>
+                            <path d="M14 10l2 2l-2 2"></path>
+                        </svg>
+                    </label>
+                </div>
+                <div class="navbar-center">
+                    <label class="input input-sm">
+                        <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none"
+                                stroke="currentColor">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.3-4.3"></path>
+                            </g>
+                        </svg>
+                        <input type="search" class="grow" placeholder="Search" />
+                    </label>
+                </div>
+                <div class="navbar-end">
+                    <button class="btn btn-sm btn-outline border-black/25 bg-base-100 hover:bg-base-300">
+                        <i class="fa-solid fa-plus fa-sm"></i>
+                    </button>
+                    <div class="divider divider-horizontal -mr-1 ml-1 hidden sm:block"></div>
+                    <button class="btn btn-sm btn-ghost tooltip tooltip-bottom p-2 hidden sm:block"
+                        data-tip="Assigned work items">
+                        <i class="fa-regular fa-copy mr-2"></i>
+                        <span>2</span>
+                    </button>
+                    <button class="btn btn-sm btn-ghost tooltip tooltip-bottom p-2 hidden sm:block"
+                        data-tip="Merge requests">
+                        <i class="fa-solid fa-code-pull-request mr-2"></i>
+                        <span>0</span>
+                    </button>
+                    <button class="btn btn-sm btn-ghost tooltip tooltip-bottom p-2 hidden sm:block"
+                        data-tip="To-do items">
+                        <i class="fa-regular fa-square-check mr-2"></i>
+                        <span>1</span>
+                    </button>
+                    <button
+                        class="btn btn-sm btn-outline border-black/25 bg-base-100 hover:bg-base-300 ml-1 hidden lg:block">
+                        <i class="fa-solid fa-wrench fa-sm"></i>
+                        <span class="">Admin</span>
+                    </button>
+                    <div class="dropdown dropdown-bottom dropdown-end">
+                        <div class="avatar ml-2" tabindex="0">
+                            <div class="w-8 rounded-full">
+                                <img src="https://img.daisyui.com/images/profile/demo/superperson@192.webp" class="w-16"
+                                    alt="Tailwind-CSS-Avatar-component" />
+                            </div>
+                        </div>
+                        <div tabindex="0"
+                            class="dropdown-content card card-sm bg-base-100 z-1 w-60 border border-black/25 mt-1">
+                            <ul class="menu w-full grow">
+                                <li class="cursor-pointer hover:bg-base-300 w-full text-left leading-none">
+                                    <span class="font-bold hover:bg-transparent">John Doe</span>
+                                    <span class="text-black/66 hover:bg-transparent -mt-2">@johnDoe</span>
+                                </li>
+                            </ul>
+                            <div class="divider m-0"></div>
+                            <ul class="menu w-full grow">
+                                <li>
+                                    <button class="grid justify-items-stretch">
+                                        <i class="fa-regular fa-face-smile"></i>
+                                        <span>Set status</span>
+                                        <div class="badge badge-sm badge-primary badge-soft w-fit place-self-end"> 2
+                                        </div>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button class="grid justify-items-stretch">
+                                        <i class="fa-regular fa-circle-user"></i>
+                                        <span>Edit profile</span>
+                                        <div class="badge badge-sm badge-primary badge-soft w-fit place-self-end"> 2
+                                        </div>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button class="grid justify-items-stretch">
+                                        <i class="fa-solid fa-sliders"></i>
+                                        <span>Preferences</span>
+                                        <div class="badge badge-sm badge-primary badge-soft w-fit place-self-end"> 2
+                                        </div>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button class="grid justify-items-stretch">
+                                        <i class="fa-regular fa-compass"></i>
+                                        <span>What's new for you</span>
+                                        <div class="badge badge-sm badge-primary badge-soft w-fit place-self-end"> 2
+                                        </div>
+                                    </button>
+                                </li>
+                            </ul>
+                            <div class="divider m-0"></div>
+                            <ul class="menu w-full grow">
+                                <li>
+                                    <button class="grid justify-items-stretch">
+                                        <i class="fa-solid fa-power-off"></i>
+                                        <span>Sign out</span>
+                                        <div class="badge badge-sm bg-transparent border-0 w-fit place-self-end">
+                                        </div>
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main wrapper constrained to remaining viewport height -->
+            <main class="flex min-h-0 flex-1 flex-col bg-base-300 pr-2 pb-2">
+                <div class="card card-border flex min-h-0 w-full flex-1 flex-col border-black/25 bg-base-100">
+                    <div class="card-body flex min-h-0 flex-1 flex-col -mx-2">
+
+                        <!-- Fixed Breadcrumbs -->
+                        <div class="breadcrumbs -mt-4 shrink-0 overflow-hidden text-xs">
+                            <ul>
+                                <li><a>Your work</a></li>
+                                <li><a class="font-bold">Home</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Scrollable #main-container -->
+                        <div id="main-container" class="m-0 min-h-0 w-full flex-1 overflow-y-auto p-0">
+
+                            <div class="card card-side bg-base-100 border-0 my-4">
+                                <figure>
+                                    <img class="size-18 rounded-box rounded-full border-2 p-1 border-black/25"
+                                        alt="Tailwind CSS list item"
+                                        src="https://img.daisyui.com/images/profile/demo/superperson@192.webp" />
+                                </figure>
+                                <div class="card-body">
+                                    <h2 class="card-title">John Doe</h2>
+                                    <p>
+                                        Ready to build something great?
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="col-span-3 md:col-span-2">
+                                    <div class="card w-full bg-base-100 border border-black/12">
+                                        <div class="card-body">
+                                            <h2 class="card-title">Items that need your attention</h2>
+                                            <div class="tabs tabs-border">
+                                                <label class="tab">
+                                                    <input type="radio" name="my_tabs_1" checked="checked" />
+                                                    All
+                                                </label>
+                                                <div
+                                                    class="tab-content bg-base-100 border-base-300 p-2 border-t-1 border-x-0 border-b-0 rounded-none">
+                                                    <ul class="list">
+                                                        <li class="list-row">
+                                                            <div><img class="size-10 rounded-box rounded-full"
+                                                                    alt="Tailwind CSS list item"
+                                                                    src="https://img.daisyui.com/images/profile/demo/superperson@192.webp" />
+                                                            </div>
+                                                            <div>
+                                                                <div class="text-xs opacity-60">
+                                                                    <i class="fa-regular fa-file-lines"></i>
+                                                                    TestProject1 · repo / Test Project1 #1
+
+                                                                </div>
+                                                                <div>
+                                                                    <b>You</b> assigned to yourself.
+                                                                </div>
+                                                            </div>
+
+                                                            <button
+                                                                class="btn btn-square border border-black/25 bg-transparent hover:bg-base-300">
+                                                                <i class="fa-regular fa-clock"></i>
+                                                            </button>
+                                                            <button
+                                                                class="btn btn-square border border-black/25 bg-transparent hover:bg-base-300">
+                                                                <i class="fa-solid fa-check"></i>
+                                                            </button>
+                                                        </li>
+                                                    </ul>
+                                                    <a class="link link-primary">
+                                                        All to-do items
+                                                    </a>
+                                                </div>
+
+                                                <label class="tab">
+                                                    <input type="radio" name="my_tabs_1" />
+                                                    Review requested
+                                                </label>
+                                                <div
+                                                    class="tab-content bg-base-100 border-base-300 p-6 border-t-1 border-x-0 border-b-0 rounded-none">
+                                                    <div>
+                                                        Sorry, your filter produced no results
+                                                    </div>
+                                                    <a class="link link-primary">
+                                                        All to-do items
+                                                    </a>
+                                                </div>
+
+                                                <label class="tab">
+                                                    <input type="radio" name="my_tabs_1" />
+                                                    Assigned
+                                                </label>
+                                                <div
+                                                    class="tab-content bg-base-100 border-base-300 p-6 border-t-1 border-x-0 border-b-0 rounded-none">
+                                                    <ul class="list">
+                                                        <li class="list-row">
+                                                            <div><img class="size-10 rounded-box rounded-full"
+                                                                    alt="Tailwind CSS list item"
+                                                                    src="https://img.daisyui.com/images/profile/demo/superperson@192.webp" />
+                                                            </div>
+                                                            <div>
+                                                                <div class="text-xs opacity-60">
+                                                                    <i class="fa-regular fa-file-lines"></i>
+                                                                    TestProject1 · repo / Test Project1 #1
+
+                                                                </div>
+                                                                <div>
+                                                                    <b>You</b> assigned to yourself.
+                                                                </div>
+                                                            </div>
+
+                                                            <button
+                                                                class="btn btn-square border border-black/25 bg-transparent hover:bg-base-300">
+                                                                <i class="fa-regular fa-clock"></i>
+                                                            </button>
+                                                            <button
+                                                                class="btn btn-square border border-black/25 bg-transparent hover:bg-base-300">
+                                                                <i class="fa-solid fa-check"></i>
+                                                            </button>
+                                                        </li>
+                                                    </ul>
+                                                    <a class="link link-primary">
+                                                        All to-do items
+                                                    </a>
+                                                </div>
+
+                                                <label class="tab">
+                                                    <input type="radio" name="my_tabs_1" />
+                                                    Build failed
+                                                </label>
+                                                <div
+                                                    class="tab-content bg-base-100 border-base-300 p-6 border-t-1 border-x-0 border-b-0 rounded-none">
+                                                    <div>
+                                                        Sorry, your filter produced no results
+                                                    </div>
+                                                    <a class="link link-primary">
+                                                        All to-do items
+                                                    </a>
+                                                </div>
+
+                                                <label class="tab">
+                                                    <input type="radio" name="my_tabs_1" />
+                                                    Unmergeable
+                                                </label>
+                                                <div
+                                                    class="tab-content bg-base-100 border-base-300 p-6 border-t-1 border-x-0 border-b-0 rounded-none">
+                                                    <div>
+                                                        Sorry, your filter produced no results
+                                                    </div>
+                                                    <a class="link link-primary">
+                                                        All to-do items
+                                                    </a>
+                                                </div>
+
+                                                <label class="tab">
+                                                    <input type="radio" name="my_tabs_1" />
+                                                    Review submitted
+                                                </label>
+                                                <div
+                                                    class="tab-content bg-base-100 border-base-300 p-6 border-t-1 border-x-0 border-b-0 rounded-none">
+                                                    <div>
+                                                        Sorry, your filter produced no results
+                                                    </div>
+                                                    <a class="link link-primary">
+                                                        All to-do items
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-span-3 md:col-span-1">
+                                    <div class="card w-full bg-base-100 border border-black/12">
+                                        <div class="card-body">
+                                            <h2 class="card-title">Merge requests</h2>
+                                            <div class="tabs tabs-border">
+                                                <label class="tab">
+                                                    <input type="radio" name="my_tabs_2" checked="checked" />
+                                                    Assigned to you
+                                                </label>
+                                                <div
+                                                    class="tab-content bg-base-100 border-base-300 p-6 border-t-1 border-x-0 border-b-0 rounded-none">
+                                                    <p class="w-full text-black/50">
+                                                        No merge requests assigned to you.
+                                                    </p>
+
+                                                    <p class="w-full text-right">
+                                                        <a class="link link-primary">All merge requests</a>
+                                                    </p>
+                                                </div>
+
+                                                <label class="tab">
+                                                    <input type="radio" name="my_tabs_2" />
+                                                    Review requested
+                                                </label>
+                                                <div
+                                                    class="tab-content bg-base-100 border-base-300 p-6 border-t-1 border-x-0 border-b-0 rounded-none">
+
+                                                    <p class="w-full text-black/50">
+                                                        No merge requests to review.
+                                                    </p>
+
+                                                    <p class="w-full text-right">
+                                                        <a class="link link-primary">All merge requests</a>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-span-3 md:col-span-2">
+                                    <div class="card w-full bg-base-100 border border-black/12">
+                                        <div class="card-body">
+                                            <h2 class="card-title">Follow the latest updates</h2>
+                                            <ul class="steps steps-vertical">
+                                                <li class="step">
+                                                    <span class="step-icon">
+                                                        <i class="fa-solid fa-check"></i>
+                                                    </span>
+                                                    <span class="text-left">
+                                                        <b>Approved merge request</b> !28 "Develop"
+                                                        at repo / Test Project2
+                                                    </span>
+                                                </li>
+                                                <li class="step">
+                                                    <span class="step-icon">
+                                                        <i class="fa-solid fa-check"></i>
+                                                    </span>
+                                                    <span class="text-left">
+                                                        <b>Approved merge request</b> !27 "fix - test fix"
+                                                        at repo / Test Project2
+                                                    </span>
+                                                </li>
+                                                <li class="step">
+                                                    <span class="step-icon">
+                                                        <i class="fa-solid fa-code-commit"></i>
+                                                    </span>
+                                                    <span class="text-left">
+                                                        <b>Pushed to branch</b> develop at repo / Test Project3 <br />
+                                                        d5d62541 · feat(feature): test feature d5d62
+                                                    </span>
+                                                </li>
+                                                <li class="step">
+                                                    <span class="step-icon">
+                                                        <i class="fa-solid fa-code-commit"></i>
+                                                    </span>
+                                                    <span class="text-left">
+                                                        <b>Pushed to branch</b> develop at repo / Test Project4 <br />
+                                                        d1e4a512 · doc: documentations test
+                                                    </span>
+                                                </li>
+
+                                                <li class="step">
+                                                    <span class="step-icon">
+                                                        <i class="fa-regular fa-circle-check"></i>
+                                                    </span>
+                                                    <span class="text-left">
+                                                        <b>Closed issue</b> #31 "Feature test" at
+                                                        repo / Test Project2
+                                                    </span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-span-3 md:col-span-1">
+                                    <div class="card w-full bg-base-100 border border-black/12">
+                                        <div class="card-body">
+                                            <h2 class="card-title">Quick access</h2>
+                                            <div class="w-full">
+                                                <div class="tabs tabs-box bg-transparent">
+                                                    <input type="radio" name="my_tabs_3"
+                                                        class="tab w-1/2 border-none checked:bg-black/12"
+                                                        aria-label="Recently viewed" checked="checked" />
+                                                    <div class="tab-content bg-base-100 p-0">
+                                                        <ul class="menu w-full grow">
+                                                            <li>
+                                                                <button class="grid justify-items-stretch">
+                                                                    <i class="fa-solid fa-code-pull-request"></i>
+                                                                    <span>fix - test fix 4</span>
+                                                                </button>
+                                                            </li>
+                                                            <li>
+                                                                <button class="grid justify-items-stretch">
+                                                                    <i class="fa-solid fa-code-pull-request"></i>
+                                                                    <span>Develop</span>
+                                                                </button>
+                                                            </li>
+                                                            <li>
+                                                                <button class="grid justify-items-stretch">
+                                                                    <i class="fa-solid fa-code-pull-request"></i>
+                                                                    <span>Feature/test feature 8</span>
+                                                                </button>
+                                                            </li>
+                                                            <li>
+                                                                <button class="grid justify-items-stretch">
+                                                                    <i class="fa-solid fa-code-pull-request"></i>
+                                                                    <span>Hotfix/test hotfix 2</span>
+                                                                </button>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+
+                                                    <input type="radio" name="my_tabs_3"
+                                                        class="tab w-1/2 border-none checked:bg-black/12"
+                                                        aria-label="Projects" />
+                                                    <div class="tab-content bg-base-100 p-0">
+                                                        <ul class="menu w-full grow">
+                                                            <li>
+                                                                <button class="grid justify-items-stretch">
+                                                                    <div class="badge badge-soft badge-success">T</div>
+                                                                    <span>
+                                                                        <b>Test Project2</b>
+                                                                        <span>· repo / Test Project2</span>
+                                                                    </span>
+                                                                </button>
+                                                            </li>
+                                                            <li>
+                                                                <button class="grid justify-items-stretch">
+                                                                    <div class="badge badge-soft badge-success">T</div>
+                                                                    <span>
+                                                                        <b>Test Project4</b>
+                                                                        <span>· repo / Test Project4</span>
+                                                                    </span>
+                                                                </button>
+                                                            </li>
+                                                            <li>
+                                                                <button class="grid justify-items-stretch">
+                                                                    <div class="badge badge-soft badge-success">T</div>
+                                                                    <span>
+                                                                        <b>Test Project1</b>
+                                                                        <span>· repo / Test Project1</span>
+                                                                    </span>
+                                                                </button>
+                                                            </li>
+                                                            <li>
+                                                                <button class="grid justify-items-stretch">
+                                                                    <div class="badge badge-soft badge-primary">T</div>
+                                                                    <span>
+                                                                        <b>Test Project3</b>
+                                                                        <span>· repo / Test Project3</span>
+                                                                    </span>
+                                                                </button>
+                                                            </li>
+                                                            <li>
+                                                                <button class="grid justify-items-stretch">
+                                                                    <div class="badge badge-soft badge-warning">T</div>
+                                                                    <span>
+                                                                        <b>Test Project8</b>
+                                                                        <span>· repo / Test Project8</span>
+                                                                    </span>
+                                                                </button>
+                                                            </li>
+                                                        </ul>
+                                                        <span class="text-sm">Displaying frequently visited
+                                                            projects.</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+
+        <div class="drawer-side is-drawer-close:overflow-visible">
+            <label for="my-drawer-4" aria-label="close sidebar" class="drawer-overlay"></label>
+            <div
+                class="flex min-h-full flex-col justify-between bg-base-300 transition-all duration-200 is-drawer-close:w-14 is-drawer-open:w-64">
+
+                <ul class="menu w-full border-t border-base-300 mt-2">
+                    <li>
+                        <i class="fa-brands fa-gitlab fa-2xl bg-transparent cursor-default"
+                            style="color: rgb(244, 156, 20);"></i>
+                    </li>
+                </ul>
+
+                <!-- Top Sidebar Menu -->
+                <ul class="menu w-full grow">
+                    <li class="my-1">
+                        <span class="is-drawer-close:hidden font-bold">Your work</span>
+                    </li>
+                    <li>
+                        <button
+                            class="tooltip tooltip-right is-drawer-open:before:hidden is-drawer-open:after:hidden grid justify-items-stretch is-drawer-close:-ml-3"
+                            data-tip="Projects">
+                            <span class="is-drawer-open:hidden">&nbsp;</span>
+                            <i class="fa-regular fa-house"></i>
+                            <span class="is-drawer-close:hidden ml-1">Home</span>
+                            <div
+                                class="is-drawer-close:hidden badge badge-sm bg-transparent border-0 w-fit place-self-end">
+                            </div>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="tooltip tooltip-right is-drawer-open:before:hidden is-drawer-open:after:hidden grid justify-items-stretch is-drawer-close:-ml-3"
+                            data-tip="Home">
+                            <span class="is-drawer-open:hidden">&nbsp;</span>
+                            <i class="fa-regular fa-window-restore"></i>
+                            <span class="is-drawer-close:hidden ml-1">Projects</span>
+                            <div
+                                class="is-drawer-close:hidden badge badge-sm bg-transparent border-0 w-fit place-self-end">
+                            </div>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="tooltip tooltip-right is-drawer-open:before:hidden is-drawer-open:after:hidden grid justify-items-stretch is-drawer-close:-ml-3"
+                            data-tip="Groups">
+                            <span class="is-drawer-open:hidden">&nbsp;</span>
+                            <i class="fa-solid fa-tags"></i>
+                            <span class="is-drawer-close:hidden ml-1">Groups</span>
+                            <div
+                                class="is-drawer-close:hidden badge badge-sm bg-transparent border-0 w-fit place-self-end">
+                            </div>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="tooltip tooltip-right is-drawer-open:before:hidden is-drawer-open:after:hidden grid justify-items-stretch is-drawer-close:-ml-3"
+                            data-tip="Work items">
+                            <span class="is-drawer-open:hidden">&nbsp;</span>
+                            <i class="fa-regular fa-copy"></i>
+                            <span class="is-drawer-close:hidden ml-1">Work items</span>
+                            <div
+                                class="is-drawer-close:hidden badge badge-sm bg-transparent border-0 w-fit place-self-end">
+                                2
+                            </div>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="tooltip tooltip-right is-drawer-open:before:hidden is-drawer-open:after:hidden grid justify-items-stretch is-drawer-close:-ml-3"
+                            data-tip="Merge requests">
+                            <span class="is-drawer-open:hidden">&nbsp;</span>
+                            <i class="fa-solid fa-code-pull-request"></i>
+                            <span class="is-drawer-close:hidden ml-1">Merge requests</span>
+                            <div
+                                class="is-drawer-close:hidden badge badge-sm bg-transparent border-0 w-fit place-self-end">
+                            </div>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="tooltip tooltip-right is-drawer-open:before:hidden is-drawer-open:after:hidden grid justify-items-stretch is-drawer-close:-ml-3"
+                            data-tip="To-Do List">
+                            <span class="is-drawer-open:hidden">&nbsp;</span>
+                            <i class="fa-regular fa-square-check"></i>
+                            <span class="is-drawer-close:hidden ml-1">To-Do List</span>
+                            <div
+                                class="is-drawer-close:hidden badge badge-sm bg-transparent border-0 w-fit place-self-end">
+                                1
+                            </div>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="tooltip tooltip-right is-drawer-open:before:hidden is-drawer-open:after:hidden grid justify-items-stretch is-drawer-close:-ml-3"
+                            data-tip="Milestones">
+                            <span class="is-drawer-open:hidden">&nbsp;</span>
+                            <i class="fa-regular fa-square fa-rotate-by" style="--fa-rotate-angle: 45deg;"></i>
+                            <span class="is-drawer-close:hidden ml-1">Milestones</span>
+                            <div
+                                class="is-drawer-close:hidden badge badge-sm bg-transparent border-0 w-fit place-self-end">
+                            </div>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="tooltip tooltip-right is-drawer-open:before:hidden is-drawer-open:after:hidden grid justify-items-stretch is-drawer-close:-ml-3"
+                            data-tip="Snippets">
+                            <span class="is-drawer-open:hidden">&nbsp;</span>
+                            <i class="fa-solid fa-scissors"></i>
+                            <span class="is-drawer-close:hidden ml-1">Snippets</span>
+                            <div
+                                class="is-drawer-close:hidden badge badge-sm bg-transparent border-0 w-fit place-self-end">
+                            </div>
+                        </button>
+                    </li>
+                    <li>
+                        <button
+                            class="tooltip tooltip-right is-drawer-open:before:hidden is-drawer-open:after:hidden grid justify-items-stretch is-drawer-close:-ml-3"
+                            data-tip="Activity">
+                            <span class="is-drawer-open:hidden">&nbsp;</span>
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                            <span class="is-drawer-close:hidden ml-1">Activity</span>
+                            <div
+                                class="is-drawer-close:hidden badge badge-sm bg-transparent border-0 w-fit place-self-end">
+                            </div>
+                        </button>
+                    </li>
+
+                </ul>
+
+                <!-- Bottom Toggle Button -->
+                <ul class="menu w-full border-t border-base-300">
+                    <li>
+                        <button
+                            class="tooltip tooltip-right is-drawer-open:before:hidden is-drawer-open:after:hidden grid justify-items-stretch is-drawer-close:-ml-3"
+                            data-tip="Help">
+                            <span class="is-drawer-open:hidden">&nbsp;</span>
+                            <i class="fa-regular fa-circle-question"></i>
+                            <span class="is-drawer-close:hidden ml-1">Help</span>
+                            <div
+                                class="is-drawer-close:hidden badge badge-sm bg-transparent border-0 w-fit place-self-end">
+                            </div>
+                        </button>
+                    </li>
+                    <li>
+                        <label for="my-drawer-4" aria-label="toggle sidebar"
+                            class="tooltip tooltip-right is-drawer-open:before:hidden is-drawer-open:after:hidden grid justify-items-stretch is-drawer-close:-ml-3"
+                            data-tip="Expand">
+                            <span class="is-drawer-open:hidden">&nbsp;</span>
+                            <i class="fa-solid fa-right-from-bracket is-drawer-open:rotate-180"></i>
+                            <span class="is-drawer-close:hidden ml-1">Collapse</span>
+                            <div
+                                class="is-drawer-close:hidden badge badge-sm bg-transparent border-0 w-fit place-self-end">
+                            </div>
+                        </label>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</body>
+
+</html>
